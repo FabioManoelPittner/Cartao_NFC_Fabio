@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#070b14" />
+  <title>Fabio Manoel Pittner | Engenharia Eletrônica</title>
+  <meta name="description" content="Cartão de visitas digital e currículo de Fabio Manoel Pittner — Estudante de Engenharia Eletrônica na UTFPR." />
+
+  <!-- Fonte Inter (Google Fonts) com fallback para fontes do sistema -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =========================================
+       VARIÁVEIS DE DESIGN (TEMA ESCURO / CIANO)
+       ========================================= */
+    :root {
+      --bg-base: #070b14;
+      --bg-radial-1: rgba(14, 165, 233, 0.16);
+      --bg-radial-2: rgba(56, 189, 248, 0.10);
+      --surface: rgba(15, 23, 42, 0.62);
+      --surface-hover: rgba(30, 41, 59, 0.78);
+      --border: rgba(148, 163, 184, 0.16);
+      --border-accent: rgba(56, 189, 248, 0.38);
+
+      --text-primary: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+
+      --accent: #38bdf8;
+      --accent-strong: #0284c7;
+      --accent-glow: rgba(56, 189, 248, 0.25);
+
+      --whatsapp: #22c55e;
+      --whatsapp-dark: #15803d;
+
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --radius-pill: 9999px;
+
+      --shadow-card: 0 12px 32px -8px rgba(0, 0, 0, 0.55);
+      --transition: 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* =========================================
+       RESET E BASE
+       ========================================= */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-base);
+      background-image:
+        radial-gradient(circle at 15% 10%, var(--bg-radial-1) 0%, transparent 45%),
+        radial-gradient(circle at 85% 25%, var(--bg-radial-2) 0%, transparent 40%),
+        radial-gradient(circle at 50% 90%, rgba(14, 165, 233, 0.08) 0%, transparent 50%);
+      background-attachment: fixed;
+      color: var(--text-primary);
+      line-height: 1.6;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: inherit;
+    }
+
+    /* =========================================
+       CONTAINER PRINCIPAL (MOBILE-FIRST)
+       ========================================= */
+    .container {
+      width: 100%;
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 24px 16px 40px;
+    }
+
+    /* Controle de telas (Perfil vs. Links Importantes) */
+    .view {
+      animation: fadeSlideIn 0.32s ease forwards;
+    }
+
+    .view.hidden {
+      display: none;
+    }
+
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* =========================================
+       GLASSMORPHISM CARD
+       ========================================= */
+    .glass-card {
+      background: var(--surface);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+    }
+
+    /* =========================================
+       1. CABEÇALHO DO PERFIL
+       ========================================= */
+    .profile-header {
+      padding: 28px 20px 24px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+
+    .profile-header::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, var(--accent), #818cf8, transparent);
+      opacity: 0.85;
+    }
+
+    .avatar-wrapper {
+      width: 112px;
+      height: 112px;
+      margin: 0 auto 16px;
+      border-radius: 50%;
+      padding: 3px;
+      background: linear-gradient(135deg, var(--accent), #0369a1, #38bdf8);
+      box-shadow: 0 0 24px var(--accent-glow);
+      position: relative;
+    }
+
+    .avatar-img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+      background-color: #0f172a;
+    }
+
+    /* Fallback visual elegante caso foto.jpg não exista ainda */
+    .avatar-fallback {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #0f172a 0%, #1e293b 100%);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: var(--accent);
+      user-select: none;
+    }
+
+    .profile-name {
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+    }
+
+    .profile-subtitle {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--accent);
+      margin-bottom: 16px;
+    }
+
+    .quick-info {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .info-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      background: rgba(15, 23, 42, 0.7);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      transition: var(--transition);
+    }
+
+    a.info-chip:hover,
+    a.info-chip:active {
+      border-color: var(--border-accent);
+      color: var(--text-primary);
+      background: rgba(56, 189, 248, 0.12);
+    }
+
+    .info-chip svg {
+      width: 14px;
+      height: 14px;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    /* =========================================
+       2. BOTÕES DE AÇÃO PRINCIPAIS
+       ========================================= */
+    .actions-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    @media (min-width: 480px) {
+      .actions-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .action-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      padding: 15px 18px;
+      border-radius: var(--radius-md);
+      font-size: 0.95rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      transition: transform var(--transition), box-shadow var(--transition), filter var(--transition), border-color var(--transition);
+      min-height: 54px;
+      text-align: center;
+    }
+
+    .action-btn svg {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+    }
+
+    .action-btn:active {
+      transform: scale(0.98);
+    }
+
+    /* Botão WhatsApp */
+    .btn-whatsapp {
+      background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+      color: #ffffff;
+      box-shadow: 0 8px 20px -6px rgba(34, 197, 94, 0.45);
+    }
+
+    .btn-whatsapp:hover {
+      filter: brightness(1.08);
+      transform: translateY(-2px);
+    }
+
+    /* Botão Instagram */
+    .btn-instagram {
+      background: linear-gradient(135deg, #833ab4 0%, #c13584 52%, #e1306c 100%);
+      color: #ffffff;
+      box-shadow: 0 8px 20px -6px rgba(193, 53, 132, 0.45);
+    }
+
+    .btn-instagram:hover {
+      filter: brightness(1.08);
+      transform: translateY(-2px);
+    }
+
+    /* Botão Baixar Currículo */
+    .btn-download {
+      background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+      color: #ffffff;
+      box-shadow: 0 8px 20px -6px rgba(2, 132, 199, 0.45);
+    }
+
+    .btn-download:hover {
+      filter: brightness(1.1);
+      transform: translateY(-2px);
+    }
+
+    /* Botão Links Importantes */
+    .btn-links {
+      background: rgba(30, 41, 59, 0.85);
+      color: var(--text-primary);
+      border: 1px solid var(--border-accent);
+      box-shadow: 0 8px 20px -8px rgba(56, 189, 248, 0.25);
+    }
+
+    .btn-links svg {
+      color: var(--accent);
+    }
+
+    .btn-links:hover {
+      background: rgba(56, 189, 248, 0.14);
+      transform: translateY(-2px);
+    }
+
+    /* =========================================
+       3. SEÇÕES DO CURRÍCULO
+       ========================================= */
+    .section-card {
+      padding: 22px 20px;
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-title svg {
+      width: 20px;
+      height: 20px;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .about-text {
+      font-size: 0.94rem;
+      color: var(--text-secondary);
+      line-height: 1.7;
+    }
+
+    /* Linha do tempo (Formação e Eventos) */
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      position: relative;
+      padding-left: 18px;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 4px;
+      top: 6px;
+      bottom: 6px;
+      width: 2px;
+      background: linear-gradient(180deg, var(--accent), rgba(56, 189, 248, 0.15));
+      border-radius: 2px;
+    }
+
+    .timeline-item {
+      position: relative;
+    }
+
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: -18px;
+      top: 6px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 10px var(--accent);
+    }
+
+    .timeline-period {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      padding: 2px 10px;
+      border-radius: var(--radius-pill);
+      margin-bottom: 6px;
+    }
+
+    .timeline-heading {
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 2px;
+    }
+
+    .timeline-desc {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+
+    .timeline-meta {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* Habilidades (Tags / Badges) */
+    .skills-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+    }
+
+    .skill-badge {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: #e0f2fe;
+      background: rgba(14, 165, 233, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      padding: 7px 13px;
+      border-radius: var(--radius-pill);
+      transition: var(--transition);
+    }
+
+    .skill-badge:hover {
+      background: rgba(56, 189, 248, 0.22);
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    /* =========================================
+       4. ÁREA DE LINKS IMPORTANTES
+       ========================================= */
+    .links-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: var(--radius-pill);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: var(--transition);
+    }
+
+    .back-btn:hover,
+    .back-btn:active {
+      border-color: var(--border-accent);
+      background: var(--surface-hover);
+    }
+
+    .back-btn svg {
+      width: 18px;
+      height: 18px;
+      color: var(--accent);
+    }
+
+    .links-intro {
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+
+    .links-intro h2 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .links-intro p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .important-links-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .link-card {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 16px 18px;
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      transition: var(--transition);
+    }
+
+    .link-card:hover,
+    .link-card:active {
+      background: var(--surface-hover);
+      border-color: var(--border-accent);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px -8px rgba(56, 189, 248, 0.2);
+    }
+
+    .link-icon-box {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .link-icon-box svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    .link-content {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .link-title {
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 2px;
+    }
+
+    .link-subtitle {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .link-arrow {
+      color: var(--text-muted);
+      flex-shrink: 0;
+      transition: transform var(--transition), color var(--transition);
+    }
+
+    .link-card:hover .link-arrow {
+      color: var(--accent);
+      transform: translateX(3px);
+    }
+
+    /* =========================================
+       5. RODAPÉ
+       ========================================= */
+    .footer {
+      margin-top: 28px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .footer-pdf-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: var(--radius-pill);
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      color: var(--accent);
+      font-size: 0.86rem;
+      font-weight: 600;
+      transition: var(--transition);
+    }
+
+    .footer-pdf-btn:hover {
+      background: rgba(56, 189, 248, 0.2);
+      color: #ffffff;
+    }
+
+    .footer-pdf-btn svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    .copyright {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+
+    <!-- ===================================================
+         TELA PRINCIPAL: PERFIL + AÇÕES + CURRÍCULO COMPLETO
+         =================================================== -->
+    <div id="profile-view" class="view">
+
+      <!-- 1. CABEÇALHO DO PERFIL -->
+      <header class="glass-card profile-header">
+        <div class="avatar-wrapper">
+          <!--
+            FOTO DE PERFIL:
+            Suba sua foto no repositório do GitHub com o nome exato "foto.jpg".
+            Caso a imagem ainda não esteja na pasta, o fallback exibirá as iniciais "FP".
+          -->
+          <img
+            src="foto.jpg"
+            alt="Foto de perfil de Fabio Manoel Pittner"
+            class="avatar-img"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+          />
+          <div class="avatar-fallback" aria-label="Fabio Manoel Pittner">FP</div>
+        </div>
+
+        <h1 class="profile-name">Fabio Manoel Pittner</h1>
+        <p class="profile-subtitle">Estudante de Engenharia Eletrônica • UTFPR</p>
+
+        <div class="quick-info">
+          <span class="info-chip">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/>
+              <circle cx="12" cy="10" r="3"/>
+            </svg>
+            Curitiba - PR
+          </span>
+
+          <a href="tel:+5542984398390" class="info-chip">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+            </svg>
+            (42) 9 8439-8390
+          </a>
+
+          <a href="mailto:fbpittner@gmail.com" class="info-chip">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect width="20" height="16" x="2" y="4" rx="2"/>
+              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+            </svg>
+            fbpittner@gmail.com
+          </a>
+        </div>
+      </header>
+
+      <!-- 2. BOTÕES DE AÇÃO PRINCIPAIS -->
+      <section class="actions-grid" aria-label="Ações rápidas">
+        <!--
+          EDITAR MENSAGEM DO WHATSAPP:
+          Para alterar o texto pronto que aparece quando clicam no botão,
+          edite o conteúdo após "?text=" no link abaixo (use %20 para espaços).
+        -->
+        <a
+          href="https://wa.me/554284398390?text=Ol%C3%A1%20Fabio!%20Acabei%20de%20acessar%20seu%20cart%C3%A3o%20NFC%20e%20gostaria%20de%20conversar%20com%20voc%C3%AA."
+          target="_blank"
+          rel="noopener noreferrer"
+          class="action-btn btn-whatsapp"
+        >
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.59 5.95L0 24l6.33-1.66a11.87 11.87 0 0 0 5.73 1.46h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42ZM12.07 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.76.99 1-3.66-.24-.38a9.84 9.84 0 0 1-1.51-5.26c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 0 1 2.9 7c0 5.45-4.44 9.89-9.89 9.89Zm5.42-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.48-1.75-1.65-2.05-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35Z"/>
+          </svg>
+          WhatsApp
+        </a>
+
+        <a
+          href="https://www.instagram.com/fabiopittner?lqvp=ZnNnNHRjeW55MTg2"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="action-btn btn-instagram"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect width="20" height="20" x="2" y="2" rx="5" ry="5"/>
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+            <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/>
+          </svg>
+          Instagram
+        </a>
+
+        <!--
+          CURRÍCULO EM PDF:
+          Suba seu PDF no repositório do GitHub com o nome exato "curriculo.pdf".
+        -->
+        <a
+          href="curriculo.pdf"
+          download="Curriculo_Fabio_Pittner.pdf"
+          class="action-btn btn-download"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/>
+            <line x1="12" x2="12" y1="15" y2="3"/>
+          </svg>
+          Baixar Currículo (PDF)
+        </a>
+
+        <button type="button" id="open-links-btn" class="action-btn btn-links">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+          </svg>
+          Links Importantes
+        </button>
+      </section>
+
+      <!-- 3. SEÇÃO DE CURRÍCULO COMPLETO -->
+      <section class="glass-card section-card">
+        <h2 class="section-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/>
+            <circle cx="12" cy="7" r="4"/>
+          </svg>
+          Sobre Mim
+        </h2>
+        <p class="about-text">
+          Estudante de Engenharia Eletrônica na UTFPR, com formação técnica em Cooperativismo pelo IFPR e experiência em reparo de módulos automotivos (linha leve). Participou de eventos científicos como o Simpósio Paranaense de Ensino de Física e Astronomia (2022 e 2023). Possui inglês intermediário e conhecimentos em Segurança da Informação. Busca oportunidade de estágio para aplicar e desenvolver habilidades técnicas com foco em inovação.
+        </p>
+      </section>
+
+      <section class="glass-card section-card">
+        <h2 class="section-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+            <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+          </svg>
+          Formação Acadêmica
+        </h2>
+        <div class="timeline">
+          <article class="timeline-item">
+            <span class="timeline-period">2021 – 2027</span>
+            <h3 class="timeline-heading">Universidade Tecnológica Federal do Paraná (UTFPR)</h3>
+            <p class="timeline-desc">Graduação em andamento em Engenharia Eletrônica.</p>
+          </article>
+
+          <article class="timeline-item">
+            <span class="timeline-period">2017 – 2020</span>
+            <h3 class="timeline-heading">Instituto Federal do Paraná (IFPR)</h3>
+            <p class="timeline-desc">Ensino Médio integrado ao Técnico em Cooperativismo.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="glass-card section-card">
+        <h2 class="section-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="8" r="6"/>
+            <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/>
+          </svg>
+          Formação Complementar
+        </h2>
+        <div class="timeline">
+          <article class="timeline-item">
+            <span class="timeline-period">2024 • 35h</span>
+            <h3 class="timeline-heading">Focco Electronic Digital Ltda</h3>
+            <p class="timeline-desc">Reparo de Módulos (Linha Leve).</p>
+          </article>
+
+          <article class="timeline-item">
+            <span class="timeline-period">2017 – 2020 • 384h</span>
+            <h3 class="timeline-heading">Kelm Cursos e Treinamentos</h3>
+            <p class="timeline-desc">Curso de Inglês.</p>
+          </article>
+
+          <article class="timeline-item">
+            <span class="timeline-period">2018 • 40h</span>
+            <h3 class="timeline-heading">Grupo Fragax Tecnologia</h3>
+            <p class="timeline-desc">Treinamento em Técnicas de Invasão e Segurança da Informação.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="glass-card section-card">
+        <h2 class="section-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect width="18" height="18" x="3" y="4" rx="2" ry="2"/>
+            <line x1="16" x2="16" y1="2" y2="6"/>
+            <line x1="8" x2="8" y1="2" y2="6"/>
+            <line x1="3" x2="21" y1="10" y2="10"/>
+          </svg>
+          Organização de Eventos
+        </h2>
+        <div class="timeline">
+          <article class="timeline-item">
+            <span class="timeline-period">2023</span>
+            <h3 class="timeline-heading">Simpósio Paranaense de Ensino de Física e Astronomia</h3>
+            <p class="timeline-meta">Batista, M. C.; Santos, O. R.; Schiavon, G. J.; Pittner, F. M.</p>
+          </article>
+
+          <article class="timeline-item">
+            <span class="timeline-period">2022</span>
+            <h3 class="timeline-heading">Simpósio Paranaense de Ensino de Física e Astronomia</h3>
+            <p class="timeline-meta">Batista, M. C.; Santos, O. R.; Schiavon, G. J.; Pittner, F. M.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="glass-card section-card">
+        <h2 class="section-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect width="16" height="16" x="4" y="4" rx="2"/>
+            <rect width="6" height="6" x="9" y="9" rx="1"/>
+            <path d="M15 2v2M15 20v2M2 15h2M2 9h2M20 15h2M20 9h2M9 2v2M9 20v2"/>
+          </svg>
+          Habilidades
+        </h2>
+        <div class="skills-list">
+          <span class="skill-badge">C / C++</span>
+          <span class="skill-badge">Python</span>
+          <span class="skill-badge">VHDL</span>
+          <span class="skill-badge">Automação com Microcontroladores</span>
+          <span class="skill-badge">KiCad</span>
+          <span class="skill-badge">EAGLE</span>
+          <span class="skill-badge">Fusion 360</span>
+          <span class="skill-badge">Pacote Office</span>
+          <span class="skill-badge">Power BI</span>
+        </div>
+      </section>
+
+      <!-- 5. RODAPÉ -->
+      <footer class="footer">
+        <a
+          href="curriculo.pdf"
+          download="Curriculo_Fabio_Pittner.pdf"
+          class="footer-pdf-btn"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/>
+            <line x1="12" x2="12" y1="15" y2="3"/>
+          </svg>
+          Baixar Currículo em PDF
+        </a>
+        <p class="copyright">© 2026 Fabio Manoel Pittner</p>
+      </footer>
+    </div>
+
+    <!-- ===================================================
+         TELA DEDICADA: LINKS IMPORTANTES
+         =================================================== -->
+    <div id="links-view" class="view hidden" aria-hidden="true">
+      <div class="links-header">
+        <button type="button" id="back-profile-btn" class="back-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m12 19-7-7 7-7"/>
+            <path d="M19 12H5"/>
+          </svg>
+          Voltar ao Perfil
+        </button>
+      </div>
+
+      <div class="glass-card links-intro">
+        <h2>Links Importantes</h2>
+        <p>Acesso rápido a portais acadêmicos, matrizes e ferramentas técnicas.</p>
+      </div>
+
+      <nav class="important-links-list" aria-label="Lista de links importantes">
+        <!-- Link 1 -->
+        <a
+          href="https://sistemas2.utfpr.edu.br/dpls/sistema/aluno01/mpmenu.inicio"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="link-card"
+        >
+          <div class="link-icon-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+              <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+            </svg>
+          </div>
+          <div class="link-content">
+            <div class="link-title">Portal do Aluno — UTFPR</div>
+            <div class="link-subtitle">sistemas2.utfpr.edu.br</div>
+          </div>
+          <svg class="link-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M7 17 17 7"/>
+            <path d="M7 7h10v10"/>
+          </svg>
+        </a>
+
+        <!-- Link 2 -->
+        <a
+          href="https://kmatrizesutfpr.com.br/pages/Skill%20tree%20M3.html"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="link-card"
+        >
+          <div class="link-icon-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="18" cy="18" r="3"/>
+              <circle cx="6" cy="6" r="3"/>
+              <path d="M6 21V9a9 9 0 0 0 9 9"/>
+            </svg>
+          </div>
+          <div class="link-content">
+            <div class="link-title">Skill Tree M3 — Matrizes UTFPR</div>
+            <div class="link-subtitle">kmatrizesutfpr.com.br</div>
+          </div>
+          <svg class="link-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M7 17 17 7"/>
+            <path d="M7 7h10v10"/>
+          </svg>
+        </a>
+
+        <!-- Link 3 -->
+        <a
+          href="https://gradenahora.com.br/utfpr/grade_na_hora.html#CODIGO_CURSO=01250"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="link-card"
+        >
+          <div class="link-icon-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect width="18" height="18" x="3" y="4" rx="2" ry="2"/>
+              <line x1="16" x2="16" y1="2" y2="6"/>
+              <line x1="8" x2="8" y1="2" y2="6"/>
+              <line x1="3" x2="21" y1="10" y2="10"/>
+              <path d="M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"/>
+            </svg>
+          </div>
+          <div class="link-content">
+            <div class="link-title">Grade na Hora — UTFPR (Eng. Eletrônica)</div>
+            <div class="link-subtitle">gradenahora.com.br • Curso 01250</div>
+          </div>
+          <svg class="link-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M7 17 17 7"/>
+            <path d="M7 7h10v10"/>
+          </svg>
+        </a>
+
+        <!-- Link 4 -->
+        <a
+          href="https://www.kali.org/docs/wsl/wsl-preparations/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="link-card"
+        >
+          <div class="link-icon-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="4 17 10 11 4 5"/>
+              <line x1="12" x2="20" y1="19" y2="19"/>
+            </svg>
+          </div>
+          <div class="link-content">
+            <div class="link-title">Kali Linux no WSL — Documentação</div>
+            <div class="link-subtitle">kali.org/docs/wsl</div>
+          </div>
+          <svg class="link-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M7 17 17 7"/>
+            <path d="M7 7h10v10"/>
+          </svg>
+        </a>
+
+        <!-- Link 5 -->
+        <a
+          href="https://massgrave.dev/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="link-card"
+        >
+          <div class="link-icon-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+            </svg>
+          </div>
+          <div class="link-content">
+            <div class="link-title">Massgrave</div>
+            <div class="link-subtitle">massgrave.dev</div>
+          </div>
+          <svg class="link-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M7 17 17 7"/>
+            <path d="M7 7h10v10"/>
+          </svg>
+        </a>
+      </nav>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      const profileView = document.getElementById('profile-view');
+      const linksView = document.getElementById('links-view');
+      const openLinksBtn = document.getElementById('open-links-btn');
+      const backProfileBtn = document.getElementById('back-profile-btn');
+
+      /**
+       * Alterna entre a tela principal (Perfil/Currículo) e a tela de Links Importantes.
+       * @param {'profile' | 'links'} targetView
+       */
+      function switchView(targetView) {
+        if (targetView === 'links') {
+          profileView.classList.add('hidden');
+          profileView.setAttribute('aria-hidden', 'true');
+          linksView.classList.remove('hidden');
+          linksView.setAttribute('aria-hidden', 'false');
+        } else {
+          linksView.classList.add('hidden');
+          linksView.setAttribute('aria-hidden', 'true');
+          profileView.classList.remove('hidden');
+          profileView.setAttribute('aria-hidden', 'false');
+        }
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      openLinksBtn.addEventListener('click', function () {
+        switchView('links');
+      });
+
+      backProfileBtn.addEventListener('click', function () {
+        switchView('profile');
+      });
+    })();
+  </script>
+</body>
+</html>
